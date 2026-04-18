@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>DSA Visualizer</h1>
+
+<div class="controls">
+<input id="arrayInput" type="text" placeholder="e.g. 10, 23, 5, 99" style="width: 40%;" />
+<button onclick="setArray()">Set Array</button>
+<label for="arraySize" style="font-weight: 600;">Array Size:</label>
+<input id="arraySize" type="number" value="20" min="1" max="200" style="width: 80px;" title="Number of elements" />
+<button onclick="generateArray()">Generate Array</button>
+
+<label for="speedRange">Speed:</label>
+<input id="speedRange" type="range" min="10" max="500" step="5" value="100" oninput="setSpeed(this.value)">
+<span id="speedLabel">100ms</span>
+
+<button id="pauseResumeBtn" onclick="togglePause()">Pause</button>
+<button onclick="stopSorting()">Stop</button>
+<button id="toggleLabelsBtn" onclick="toggleLabels()">Hide Values</button>
+
+<button onclick="bubbleSort()">Bubble Sort</button>
+<button onclick="selectionSort()">Selection Sort</button>
+<button onclick="mergeSort()">Merge Sort</button>
+<button onclick="quickSort()">Quick Sort</button>
+<button onclick="binarySearch()">Binary Search</button>
+<button id="darkModeBtn" onclick="toggleDarkMode()">Dark Mode</button>
+</div>
+
+<div class="stats">
+  <div>Current Algorithm: <strong id="currentAlgo">None</strong></div>
+  <div id="algoComplexity">Pick an algorithm to show time complexities.</div>
+  <div><a class="compare-link" href="comparison.html">Go to Algorithm Comparison</a></div>
+</div>
+
+<div class="metrics">
+  <div>Time: <strong id="metricTime">0ms</strong></div>
+  <div>Comparisons: <strong id="metricComparisons">0</strong></div>
+  <div>Swaps: <strong id="metricSwaps">0</strong></div>
+  <div>Steps: <strong id="metricSteps">0</strong></div>
+</div>
+
+<div class="benchmark">
+  <button onclick="runBenchmark()">Run Benchmark (all sorts)</button>
+  <button onclick="exportMetricsCsv()">Export Metrics CSV</button>
+  <div id="benchmarkResult"></div>
+</div>
+
+<div class="presets">
+  <button onclick="setPreset('random')">Random</button>
+  <button onclick="setPreset('sorted')">Sorted</button>
+  <button onclick="setPreset('reverse')">Reverse</button>
+  <button onclick="setPreset('nearly')">Nearly Sorted</button>
+</div>
+
+<div class="insight-panel">
+  <div class="pseudo-code">
+    <h3>Pseudocode</h3>
+    <pre id="pseudoCode">Select an algorithm to view pseudocode.</pre>
+  </div>
+  <div class="log-panel">
+    <h3>Execution Log</h3>
+    <div id="operationLog" class="log"></div>
+  </div>
+</div>
+
+<div id="array"></div>
+
+<script src="script.js"></script>
+<script src="algorithms/bubbleSort.js"></script>
+<script src="algorithms/selectionSort.js"></script>
+<script src="algorithms/mergeSort.js"></script>
+<script src="algorithms/quickSort.js"></script>
+<script src="algorithms/binarySearch.js"></script>
+
+</body>
+</html>
